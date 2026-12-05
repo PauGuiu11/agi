@@ -62,7 +62,7 @@ jobs:
         run: |
           git config user.name "agi-laboratorio[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A resultados BITACORA.md RESULTADOS.md 2>/dev/null || true
+          for f in resultados BITACORA.md RESULTADOS.md; do [ -e "$f" ] && git add -A "$f"; done
           if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
           git commit -q -m "laboratorio: ronda ${{ github.run_number }} [skip ci]"
           for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
