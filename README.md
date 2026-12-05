@@ -9,7 +9,7 @@ Este repositorio es un laboratorio que funciona solo. Cada 6 horas, un agente re
 | Pieza | Qué hace |
 |---|---|
 | [`lab/espacio.yaml`](lab/espacio.yaml) | Define el espacio de búsqueda: qué modelos, técnicas, parámetros y tareas se pueden usar. |
-| [`lab/agente.py`](lab/agente.py) | Es el cerebro. Usa **GitHub Models** (gratis con el token de la Action) para leer el historial y la bitácora y proponer un experimento en JSON. Si la API falla, explora al azar. |
+| [`lab/agente.py`](lab/agente.py) | Es el cerebro. Un LLM pequeño (Qwen3-1.7B) en la propia CPU del runner, gratis y sin claves, lee el historial y la bitácora y propone un experimento en JSON. Si la propuesta no es válida, explora al azar. Empieza midiendo la referencia base de cada modelo. |
 | [`lab/experimento.py`](lab/experimento.py) | Ejecuta el experimento: carga el modelo, aplica las técnicas y lo evalúa en GSM8K y ARC-Challenge. |
 | [`lab/kaggle_gpu.py`](lab/kaggle_gpu.py) | Lanza en una **GPU T4 de Kaggle** los experimentos que necesitan GPU y recoge su resultado en la siguiente ronda. |
 | [`lab/laboratorio.py`](lab/laboratorio.py) | Orquesta cada ronda y actualiza [`RESULTADOS.md`](RESULTADOS.md) y [`BITACORA.md`](BITACORA.md). |

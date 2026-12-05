@@ -1,16 +1,15 @@
 """Cerebro del laboratorio: lee el historial y propone el siguiente experimento.
 
-Usa GitHub Models (gratis, con el GITHUB_TOKEN de la Action). La propuesta es SOLO un JSON
+Usa un LLM pequeño en la CPU del runner (Qwen3-1.7B, gratis y sin claves). La propuesta es SOLO un JSON
 que se valida contra espacio.yaml: el agente nunca escribe ni ejecuta código.
 Si la API falla o la propuesta no es válida, se elige un experimento aleatorio válido (exploración).
 """
-import json, os, random, re, urllib.request
+import json, os, random, re
 from pathlib import Path
 import yaml
 
 AQUI = Path(__file__).parent
 ESPACIO = yaml.safe_load((AQUI / "espacio.yaml").read_text())
-MODELOS_LLM = ["openai/gpt-4.1", "openai/gpt-4.1-mini", "openai/gpt-4o-mini"]
 
 SISTEMA = """Eres el director científico de un laboratorio automático de optimización de modelos de lenguaje pequeños.
 Objetivo a largo plazo: maximizar la capacidad de razonamiento general (puntuación media en GSM8K y ARC-Challenge)
@@ -22,23 +21,23 @@ que está disponible. Responde SOLO con JSON:
 {"hipotesis": "...", "modelo": "...", "dispositivo": "cpu|gpu", "tecnicas": {"<tecnica>": {<parámetros>}, ...}}"""
 
 
+CEREBRO = os.getenv("CEREBRO_MODELO", "Qwen/Qwen3-1.7B")
+
+
 def _llamar(mensajes):
-    token = os.getenv("GITHUB_TOKEN")
-    if not token:
-        raise RuntimeError("sin GITHUB_TOKEN")
-    ultimo = None
-    for m in MODELOS_LLM:
-        try:
-            req = urllib.request.Request(
-                "https://models.github.ai/inference/chat/completions",
-                data=json.dumps({"model": m, "messages": mensajes, "temperature": 0.7}).encode(),
-                headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                         "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)["choices"][0]["message"]["content"], m
-        except Exception as e:      # límite diario, modelo no disponible…
-            ultimo = e
-    raise RuntimeError(f"GitHub Models no respondió: {ultimo}")
+    """Cerebro local en la CPU del runner (gratis, sin claves). GitHub Models se retiró en julio de 2026."""
+    import gc, torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    tok = AutoTokenizer.from_pretrained(CEREBRO)
+    m = AutoModelForCausalLM.from_pretrained(CEREBRO, torch_dtype=torch.float32)
+    try:
+        kw = {"enable_thinking": False} if "enable_thinking" in (tok.chat_template or "") else {}
+        x = tok.apply_chat_template(mensajes, add_generation_prompt=True, return_tensors="pt", return_dict=True, **kw)
+        with torch.no_grad():
+            out = m.generate(**x, max_new_tokens=450, do_sample=True, temperature=0.7, top_p=0.9)
+        return tok.decode(out[0, x["input_ids"].shape[1]:], skip_special_tokens=True), CEREBRO
+    finally:
+        del m; gc.collect()
 
 
 def valido(p, gpu_disponible):
@@ -85,6 +84,10 @@ def clave(e):
 
 def proponer(historial, bitacora, gpu_disponible, rng=random.Random()):
     hechos = {clave(h["spec"]) for h in historial if "spec" in h}
+    for mod in ESPACIO["modelos"]["cpu"]:          # primero, las referencias sin técnicas
+        ref = {"modelo": mod, "dispositivo": "cpu", "tecnicas": {}}
+        if clave(ref) not in hechos:
+            return {**ref, "hipotesis": "referencia base del modelo (sin técnicas)", "cerebro": "arranque"}
     filas = []
     for h in historial[-40:]:
         d = h.get("dev") or {}

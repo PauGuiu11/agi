@@ -51,7 +51,10 @@ def lanzar(spec, sha):
             "id": f"{u}/{SLUG}", "title": SLUG, "code_file": "exp.py", "language": "python", "kernel_type": "script",
             "is_private": True, "enable_gpu": True, "enable_internet": True, "machine_shape": "NvidiaTeslaT4",
             "dataset_sources": [], "competition_sources": [], "kernel_sources": []}))
-        print(_k("kernels", "push", "-p", d))
+        salida = _k("kernels", "push", "-p", d)
+        print(salida)
+        if "error" in salida.lower() or "successfully" not in salida.lower():
+            raise RuntimeError(salida.strip()[-300:])
     return f"{u}/{SLUG}"
 
 
