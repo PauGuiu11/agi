@@ -1,0 +1,68 @@
+name: laboratorio
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"        # una ronda cada 6 horas
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "ronda | humo"
+        default: ronda
+  push:
+    branches: [main]
+    paths: ["lab/**", ".github/workflows/**"]   # al cambiar el código: prueba de humo
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: laboratorio
+  cancel-in-progress: false
+
+jobs:
+  ronda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Dependencias (PyTorch CPU)
+        run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q -r requirements.txt
+
+      - name: Caché de modelos y datasets
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('lab/espacio.yaml') }}
+          restore-keys: hf-
+
+      - name: Ronda
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.modo }}" = "humo" ]; then
+            python lab/laboratorio.py --humo
+          else
+            python lab/laboratorio.py
+          fi
+
+      - name: Guardar resultados
+        if: always()
+        run: |
+          git config user.name "agi-laboratorio[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A resultados BITACORA.md RESULTADOS.md 2>/dev/null || true
+          if git diff --cached --quiet; then echo "sin cambios"; exit 0; fi
+          git commit -q -m "laboratorio: ronda ${{ github.run_number }} [skip ci]"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done

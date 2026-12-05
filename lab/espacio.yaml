@@ -1,0 +1,37 @@
+# Espacio de búsqueda: el agente SOLO puede elegir valores de aquí (nunca ejecuta código generado).
+modelos:
+  cpu:   # caben en un runner gratuito de GitHub (4 CPU, 16 GB)
+    - Qwen/Qwen3-0.6B
+    - Qwen/Qwen3-1.7B
+    - HuggingFaceTB/SmolLM2-1.7B-Instruct
+  gpu:   # se lanzan en Kaggle (T4 16 GB)
+    - Qwen/Qwen3-0.6B
+    - Qwen/Qwen3-1.7B
+    - Qwen/Qwen3-4B
+    - HuggingFaceTB/SmolLM2-1.7B-Instruct
+
+tareas: [gsm8k, arc]        # razonamiento matemático y científico
+
+tecnicas:
+  base: {}                                  # referencia sin cambios
+  razonamiento:                             # cadena de pensamiento (prompting)
+    estilo: [directo, paso_a_paso, plan_y_resuelve]
+  auto_consistencia:                        # cómputo en inferencia: k muestras + voto mayoritario
+    k: [3, 5, 8]
+    temperatura: [0.5, 0.7, 0.9]
+  poda_capas:                               # elimina las capas menos influyentes (estilo ShortGPT)
+    quitar: [1, 2, 3, 4, 6]
+  cuantizacion:                             # int8 dinámica (CPU) / 4 bits NF4 (GPU)
+    bits: [8, 4]
+  lora_sft:                                 # ajuste fino LoRA sobre el train de las tareas (solo GPU)
+    pasos: [100, 200, 400]
+    rango: [8, 16, 32]
+    lr: [0.0001, 0.0002]
+
+# Varias técnicas se pueden combinar en un experimento, en este orden de aplicación:
+orden: [lora_sft, poda_capas, cuantizacion, razonamiento, auto_consistencia]
+
+evaluacion:
+  n_dev: 40          # problemas por tarea para buscar (dev)
+  n_test: 100        # holdout: solo se evalúa cuando un experimento bate el récord en dev
+  max_tokens: 384
