@@ -1,0 +1,27 @@
+[
+ {
+  "id": 1,
+  "ref": "pauguiu/agi-laboratorio",
+  "spec": {
+   "modelo": "Qwen/Qwen3-4B",
+   "dispositivo": "gpu",
+   "tecnicas": {
+    "razonamiento": {
+     "estilo": "directo"
+    },
+    "poda_capas": {
+     "quitar": 2
+    },
+    "lora_sft": {
+     "pasos": 100,
+     "rango": 32,
+     "lr": 0.0002
+    }
+   },
+   "hipotesis": "exploración aleatoria (la propuesta del agente no fue válida o no hubo API)",
+   "cerebro": "aleatorio",
+   "record_dev": 0
+  },
+  "lanzado": 1796505994.7076645
+ }
+]
