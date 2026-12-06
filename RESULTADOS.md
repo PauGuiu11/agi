@@ -1,6 +1,6 @@
 # Resultados del laboratorio
 
-Actualizado: 2026-12-06 09:39 UTC · 2 experimentos (0 con error)
+Actualizado: 2026-12-06 21:27 UTC · 3 experimentos (0 con error)
 
 ## Mejores (por dev)
 
@@ -8,6 +8,7 @@ Actualizado: 2026-12-06 09:39 UTC · 2 experimentos (0 con error)
 |---|---|---|---|---|---|---|---|---|
 | 2 | Qwen3-1.7B | cpu | base | **77.5%** | 72.5% | 82.5% | 80.0% | 6.6 |
 | 1 | Qwen3-0.6B | cpu | base | **53.8%** | 47.5% | 60.0% | 51.0% | 10.8 |
+| 3 | SmolLM2-1.7B-Instruct | cpu | base | **41.2%** | 27.5% | 55.0% | — | 5.1 |
 
 ## Referencias sin técnicas
 
@@ -15,6 +16,7 @@ Actualizado: 2026-12-06 09:39 UTC · 2 experimentos (0 con error)
 |---|---|---|---|---|---|---|---|---|
 | 1 | Qwen3-0.6B | cpu | base | **53.8%** | 47.5% | 60.0% | 51.0% | 10.8 |
 | 2 | Qwen3-1.7B | cpu | base | **77.5%** | 72.5% | 82.5% | 80.0% | 6.6 |
+| 3 | SmolLM2-1.7B-Instruct | cpu | base | **41.2%** | 27.5% | 55.0% | — | 5.1 |
 
 ## Últimos 10
 
@@ -22,3 +24,4 @@ Actualizado: 2026-12-06 09:39 UTC · 2 experimentos (0 con error)
 |---|---|---|---|---|---|---|---|---|
 | 1 | Qwen3-0.6B | cpu | base | **53.8%** | 47.5% | 60.0% | 51.0% | 10.8 |
 | 2 | Qwen3-1.7B | cpu | base | **77.5%** | 72.5% | 82.5% | 80.0% | 6.6 |
+| 3 | SmolLM2-1.7B-Instruct | cpu | base | **41.2%** | 27.5% | 55.0% | — | 5.1 |

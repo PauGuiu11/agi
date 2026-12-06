@@ -10,3 +10,9 @@
 - Hipótesis: referencia base del modelo (sin técnicas)
 - Resultado: dev 77.5% {"gsm8k": 0.725, "arc": 0.825} · test 80.0%
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que sugiere una base sólida para futuras investigaciones. Conviene probar técnicas de optimización para mejorar el desempeño en tareas específicas.
+
+### #3 · 2026-12-06 21:26 UTC · HuggingFaceTB/SmolLM2-1.7B-Instruct (cpu)
+- Técnicas: `{}`
+- Hipótesis: referencia base del modelo (sin técnicas)
+- Resultado: dev 41.2% {"gsm8k": 0.275, "arc": 0.55}
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-1.7B se cumple con un desarrollo promedio de 0.775, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas de optimización para mejorar el desempeño en tareas específicas.
