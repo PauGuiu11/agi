@@ -1,1 +1,27 @@
-[]
+[
+ {
+  "id": 4,
+  "ref": "pauguiu/agi-laboratorio",
+  "spec": {
+   "modelo": "Qwen/Qwen3-1.7B",
+   "dispositivo": "gpu",
+   "tecnicas": {
+    "cuantizacion": {
+     "bits": 4
+    },
+    "poda_capas": {
+     "quitar": 2
+    },
+    "lora_sft": {
+     "pasos": 200,
+     "rango": 16,
+     "lr": 0.0002
+    }
+   },
+   "hipotesis": "El uso de técnicas de optimización (cuantización, LORA y poda de capas) mejora el desempeño del modelo en tareas de razonamiento específico (GSM8K y ARC-Challenge) en comparación con la base del modelo.",
+   "cerebro": "Qwen/Qwen3-1.7B",
+   "record_dev": 0.775
+  },
+  "lanzado": 1796632782.6033068
+ }
+]
