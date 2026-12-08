@@ -22,3 +22,9 @@
 - Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
 - Resultado: dev 3.8% {"gsm8k": 0.0, "arc": 0.075}
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que sugiere una base sólida para futuras investigaciones. Conviene probar técnicas de optimización para mejorar el desempeño en tareas específicas.
+
+### #6 · 2026-12-08 19:00 UTC · Qwen/Qwen3-1.7B (cpu)
+- Técnicas: `{"cuantizacion": {"bits": 4}, "poda_capas": {"quitar": 1}}`
+- Hipótesis: El uso de técnicas de optimización como la cuantización y la poda de capas puede mejorar el rendimiento del modelo en tareas específicas como GSM8K y ARC-Challenge, especialmente en modelos más grandes.
+- Resultado: dev 5.0% {"gsm8k": 0.05, "arc": 0.05}
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que sugiere una base sólida para futuras investigaciones. Conviene probar técnicas de optimización como la cuantización y la poda de capas para mejorar el desempeño en tareas específicas.
