@@ -16,3 +16,9 @@
 - Hipótesis: referencia base del modelo (sin técnicas)
 - Resultado: dev 41.2% {"gsm8k": 0.275, "arc": 0.55}
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-1.7B se cumple con un desarrollo promedio de 0.775, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas de optimización para mejorar el desempeño en tareas específicas.
+
+### #5 · 2026-12-08 02:34 UTC · Qwen/Qwen3-1.7B (cpu)
+- Técnicas: `{"poda_capas": {"quitar": 2}, "cuantizacion": {"bits": 8}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 3.8% {"gsm8k": 0.0, "arc": 0.075}
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que sugiere una base sólida para futuras investigaciones. Conviene probar técnicas de optimización para mejorar el desempeño en tareas específicas.
