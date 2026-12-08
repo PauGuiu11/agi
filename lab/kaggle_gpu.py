@@ -37,7 +37,7 @@ SCRIPT = '''import json, subprocess, sys
 def sh(c): print("$", c, flush=True); subprocess.run(c, shell=True, check=True)
 sh("pip install -q -U transformers accelerate peft bitsandbytes datasets pyyaml")
 sh("git clone -q https://github.com/{repo} /kaggle/working/agi && cd /kaggle/working/agi && git checkout -q {sha}")
-open("/kaggle/working/spec.json", "w").write(json.dumps({spec}))
+open("/kaggle/working/spec.json", "w").write({spec})
 r = subprocess.run("cd /kaggle/working/agi && python lab/experimento.py /kaggle/working/spec.json --salida /kaggle/working/resultado.json 2>&1 | tee /kaggle/working/registro.txt", shell=True)
 sh("rm -rf /kaggle/working/agi")
 '''
@@ -46,6 +46,7 @@ sh("rm -rf /kaggle/working/agi")
 def lanzar(spec, sha):
     u = usuario()
     with tempfile.TemporaryDirectory() as d:
+        # spec entra en el script como literal de cadena JSON; el notebook la escribe tal cual (sin volver a codificarla)
         Path(d, "exp.py").write_text(SCRIPT.format(repo=REPO, sha=sha, spec=repr(json.dumps(spec))))
         Path(d, "kernel-metadata.json").write_text(json.dumps({
             "id": f"{u}/{SLUG}", "title": SLUG, "code_file": "exp.py", "language": "python", "kernel_type": "script",
