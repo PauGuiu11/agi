@@ -1,5 +1,5 @@
 {
- "fecha": "2026-12-05 21:29 UTC",
+ "fecha": "2026-12-08 13:45 UTC",
  "resultado": {
   "spec": {
    "modelo": "Qwen/Qwen3-0.6B",
@@ -17,8 +17,8 @@
     "gsm8k": 0.3333,
     "arc": 0.6667
    },
-   "tokens_por_segundo": 17.2,
-   "segundos": 29
+   "tokens_por_segundo": 6.2,
+   "segundos": 81
   },
   "registro": {
    "parametros_M": 596.0,
@@ -54,9 +54,9 @@
     "oro": "B"
    }
   ],
-  "memoria_pico_GB": 5.06,
+  "memoria_pico_GB": 5.05,
   "dispositivo_real": "cpu x4",
-  "minutos": 0.8
+  "minutos": 2.0
  },
  "error": null
 }
