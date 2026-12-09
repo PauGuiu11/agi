@@ -28,3 +28,9 @@
 - Hipótesis: El uso de técnicas de optimización como la cuantización y la poda de capas puede mejorar el rendimiento del modelo en tareas específicas como GSM8K y ARC-Challenge, especialmente en modelos más grandes.
 - Resultado: dev 5.0% {"gsm8k": 0.05, "arc": 0.05}
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que sugiere una base sólida para futuras investigaciones. Conviene probar técnicas de optimización como la cuantización y la poda de capas para mejorar el desempeño en tareas específicas.
+
+### #7 · 2026-12-09 12:03 UTC · Qwen/Qwen3-0.6B (cpu)
+- Técnicas: `{"razonamiento": {"estilo": "plan_y_resuelve"}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 57.5% {"gsm8k": 0.5, "arc": 0.65}
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas de optimización como el razonamiento con estilo "plan_y_resuelve" para mejorar el desempeño en tareas específicas.
