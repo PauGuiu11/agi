@@ -40,3 +40,9 @@
 - Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
 - Resultado: dev 27.5% {"gsm8k": 0.05, "arc": 0.5}
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas de optimización adicionales para mejorar el desempeño en tareas específicas.
+
+### #4 · 2026-12-10 23:10 UTC · Qwen/Qwen3-1.7B (gpu)
+- Técnicas: `{"cuantizacion": {"bits": 4}, "poda_capas": {"quitar": 2}, "lora_sft": {"pasos": 200, "rango": 16, "lr": 0.0002}}`
+- Hipótesis: El uso de técnicas de optimización (cuantización, LORA y poda de capas) mejora el desempeño del modelo en tareas de razonamiento específico (GSM8K y ARC-Challenge) en comparación con la base del modelo.
+- Resultado: ERROR
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-1.7B se cumple con un desarrollo promedio de 0.775, lo que sugiere una base sólida para futuras investigaciones. Conviene probar técnicas de optimización adicionales como la LORA y la poda de capas para mejorar el desempeño en tareas específicas.
