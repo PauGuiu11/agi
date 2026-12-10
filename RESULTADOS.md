@@ -1,6 +1,6 @@
 # Resultados del laboratorio
 
-Actualizado: 2026-12-09 12:04 UTC · 6 experimentos (0 con error)
+Actualizado: 2026-12-10 03:27 UTC · 7 experimentos (0 con error)
 
 ## Mejores (por dev)
 
@@ -10,6 +10,7 @@ Actualizado: 2026-12-09 12:04 UTC · 6 experimentos (0 con error)
 | 7 | Qwen3-0.6B | cpu | razonamiento{"estilo":"plan_y_resuelve"} | **57.5%** | 50.0% | 65.0% | — | 14.4 |
 | 1 | Qwen3-0.6B | cpu | base | **53.8%** | 47.5% | 60.0% | 51.0% | 10.8 |
 | 3 | SmolLM2-1.7B-Instruct | cpu | base | **41.2%** | 27.5% | 55.0% | — | 5.1 |
+| 8 | Qwen3-0.6B | cpu | razonamiento{"estilo":"directo"} | **27.5%** | 5.0% | 50.0% | — | 8.4 |
 | 6 | Qwen3-1.7B | cpu | cuantizacion{"bits":4}, poda_capas{"quitar":1} | **5.0%** | 5.0% | 5.0% | — | 63.9 |
 | 5 | Qwen3-1.7B | cpu | poda_capas{"quitar":2}, cuantizacion{"bits":8} | **3.8%** | 0.0% | 7.5% | — | 52.0 |
 
@@ -31,3 +32,4 @@ Actualizado: 2026-12-09 12:04 UTC · 6 experimentos (0 con error)
 | 5 | Qwen3-1.7B | cpu | poda_capas{"quitar":2}, cuantizacion{"bits":8} | **3.8%** | 0.0% | 7.5% | — | 52.0 |
 | 6 | Qwen3-1.7B | cpu | cuantizacion{"bits":4}, poda_capas{"quitar":1} | **5.0%** | 5.0% | 5.0% | — | 63.9 |
 | 7 | Qwen3-0.6B | cpu | razonamiento{"estilo":"plan_y_resuelve"} | **57.5%** | 50.0% | 65.0% | — | 14.4 |
+| 8 | Qwen3-0.6B | cpu | razonamiento{"estilo":"directo"} | **27.5%** | 5.0% | 50.0% | — | 8.4 |

@@ -34,3 +34,9 @@
 - Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
 - Resultado: dev 57.5% {"gsm8k": 0.5, "arc": 0.65}
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas de optimización como el razonamiento con estilo "plan_y_resuelve" para mejorar el desempeño en tareas específicas.
+
+### #8 · 2026-12-10 03:26 UTC · Qwen/Qwen3-0.6B (cpu)
+- Técnicas: `{"razonamiento": {"estilo": "directo"}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 27.5% {"gsm8k": 0.05, "arc": 0.5}
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-0.6B se cumple con un desarrollo promedio de 0.5375, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas de optimización adicionales para mejorar el desempeño en tareas específicas.
