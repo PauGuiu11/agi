@@ -1,6 +1,6 @@
 # Resultados del laboratorio
 
-Actualizado: 2026-12-10 23:14 UTC · 8 experimentos (1 con error)
+Actualizado: 2026-12-11 17:23 UTC · 9 experimentos (1 con error)
 
 ## Mejores (por dev)
 
@@ -13,6 +13,7 @@ Actualizado: 2026-12-10 23:14 UTC · 8 experimentos (1 con error)
 | 8 | Qwen3-0.6B | cpu | razonamiento{"estilo":"directo"} | **27.5%** | 5.0% | 50.0% | — | 8.4 |
 | 6 | Qwen3-1.7B | cpu | cuantizacion{"bits":4}, poda_capas{"quitar":1} | **5.0%** | 5.0% | 5.0% | — | 63.9 |
 | 5 | Qwen3-1.7B | cpu | poda_capas{"quitar":2}, cuantizacion{"bits":8} | **3.8%** | 0.0% | 7.5% | — | 52.0 |
+| 10 | Qwen3-0.6B | cpu | auto_consistencia{"k":5,"temperatura":0.9}, poda_capas{"quitar":4} | **1.2%** | 0.0% | 2.5% | — | 22.8 |
 
 ## Referencias sin técnicas
 
@@ -33,3 +34,4 @@ Actualizado: 2026-12-10 23:14 UTC · 8 experimentos (1 con error)
 | 6 | Qwen3-1.7B | cpu | cuantizacion{"bits":4}, poda_capas{"quitar":1} | **5.0%** | 5.0% | 5.0% | — | 63.9 |
 | 7 | Qwen3-0.6B | cpu | razonamiento{"estilo":"plan_y_resuelve"} | **57.5%** | 50.0% | 65.0% | — | 14.4 |
 | 8 | Qwen3-0.6B | cpu | razonamiento{"estilo":"directo"} | **27.5%** | 5.0% | 50.0% | — | 8.4 |
+| 10 | Qwen3-0.6B | cpu | auto_consistencia{"k":5,"temperatura":0.9}, poda_capas{"quitar":4} | **1.2%** | 0.0% | 2.5% | — | 22.8 |
