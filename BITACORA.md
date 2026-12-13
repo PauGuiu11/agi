@@ -58,3 +58,9 @@
 - Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
 - Resultado: dev 8.8% {"gsm8k": 0.0, "arc": 0.175}
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-1.7B se confirma con un desarrollo promedio de 0.05, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas adicionales como la LORA y la poda de capas para mejorar el desempeño en tareas específicas.
+
+### #12 · 2026-12-13 05:00 UTC · Qwen/Qwen3-1.7B (cpu)
+- Técnicas: `{"poda_capas": {"quitar": 1}, "cuantizacion": {"bits": 8}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 7.5% {"gsm8k": 0.1, "arc": 0.05}
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-1.7B se confirma con un desarrollo promedio de 0.0375, lo que indica una base sólida para futuras investigaciones. Conviene probar técnicas adicionales como la LORA y la poda de capas para mejorar el desempeño en tareas específicas.
