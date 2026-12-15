@@ -1,6 +1,6 @@
 # Resultados del laboratorio
 
-Actualizado: 2026-12-14 14:44 UTC · 14 experimentos (2 con error)
+Actualizado: 2026-12-15 14:14 UTC · 14 experimentos (2 con error)
 
 ## Mejores (por dev)
 
