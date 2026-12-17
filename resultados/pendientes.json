@@ -1,1 +1,19 @@
-[]
+[
+ {
+  "id": 19,
+  "ref": "pauguiu/agi-laboratorio",
+  "spec": {
+   "modelo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "dispositivo": "gpu",
+   "tecnicas": {
+    "poda_capas": {
+     "quitar": 1
+    }
+   },
+   "hipotesis": "exploración aleatoria (la propuesta del agente no fue válida o no hubo API)",
+   "cerebro": "aleatorio",
+   "record_dev": 0.775
+  },
+  "lanzado": 1797514493.4650543
+ }
+]
