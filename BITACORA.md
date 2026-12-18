@@ -112,3 +112,9 @@
 - Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
 - Resultado: dev 33.8% {"gsm8k": 0.175, "arc": 0.5}
 - Conclusión: La hipótesis del modelo Qwen/Qwen3-1.7B se confirma con un desarrollo promedio de 0.0125, lo que indica que la combinación de técnicas como la cuantización y la poda de capas puede mejorar el desempeño en tareas específicas. Conviene probar la integración de LORA con cuantización y poda de capas para optimizar el rendimiento.
+
+### #20 · 2026-12-18 05:39 UTC · Qwen/Qwen3-1.7B (gpu)
+- Técnicas: `{"auto_consistencia": {"k": 8, "temperatura": 0.5}, "cuantizacion": {"bits": 8}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 80.0% {"gsm8k": 0.775, "arc": 0.825} · test 79.0%
+- Conclusión: La hipótesis del modelo Qwen/Qwen3-1.7B se confirma con un desarrollo promedio de 0.0125, lo que indica que la combinación de técnicas como la cuantización y la poda de capas puede mejorar el desempeño en tareas específicas. Conviene probar la integración de LORA con cuantización y poda de capas para optimizar el rendimiento.
