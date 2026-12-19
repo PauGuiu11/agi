@@ -1,31 +1,20 @@
 [
  {
-  "id": 24,
+  "id": 25,
   "ref": "pauguiu/agi-laboratorio",
   "spec": {
-   "modelo": "Qwen/Qwen3-1.7B",
+   "modelo": "Qwen/Qwen3-4B",
    "dispositivo": "gpu",
    "tecnicas": {
-    "razonamiento": {
-     "estilo": "plan_y_resuelve"
-    },
     "auto_consistencia": {
      "k": 3,
      "temperatura": 0.5
-    },
-    "cuantizacion": {
-     "bits": 4
-    },
-    "lora_sft": {
-     "pasos": 400,
-     "rango": 8,
-     "lr": 0.0002
     }
    },
    "hipotesis": "exploración aleatoria (la propuesta del agente no fue válida o no hubo API)",
    "cerebro": "aleatorio",
    "record_dev": 0.8
   },
-  "lanzado": 1797658595.1846259
+  "lanzado": 1797684207.7933855
  }
 ]
