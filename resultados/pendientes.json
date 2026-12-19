@@ -1,20 +1,22 @@
 [
  {
-  "id": 25,
+  "id": 26,
   "ref": "pauguiu/agi-laboratorio",
   "spec": {
    "modelo": "Qwen/Qwen3-4B",
    "dispositivo": "gpu",
    "tecnicas": {
-    "auto_consistencia": {
-     "k": 3,
-     "temperatura": 0.5
+    "razonamiento": {
+     "estilo": "directo"
+    },
+    "poda_capas": {
+     "quitar": 3
     }
    },
    "hipotesis": "exploración aleatoria (la propuesta del agente no fue válida o no hubo API)",
    "cerebro": "aleatorio",
-   "record_dev": 0.8
+   "record_dev": 0.925
   },
-  "lanzado": 1797684207.7933855
+  "lanzado": 1797716174.8319552
  }
 ]
