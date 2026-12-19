@@ -1,21 +1,24 @@
 [
  {
-  "id": 23,
+  "id": 24,
   "ref": "pauguiu/agi-laboratorio",
   "spec": {
-   "modelo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+   "modelo": "Qwen/Qwen3-1.7B",
    "dispositivo": "gpu",
    "tecnicas": {
+    "razonamiento": {
+     "estilo": "plan_y_resuelve"
+    },
     "auto_consistencia": {
      "k": 3,
-     "temperatura": 0.9
+     "temperatura": 0.5
     },
-    "poda_capas": {
-     "quitar": 4
+    "cuantizacion": {
+     "bits": 4
     },
     "lora_sft": {
      "pasos": 400,
-     "rango": 16,
+     "rango": 8,
      "lr": 0.0002
     }
    },
@@ -23,6 +26,6 @@
    "cerebro": "aleatorio",
    "record_dev": 0.8
   },
-  "lanzado": 1797632268.1764944
+  "lanzado": 1797658595.1846259
  }
 ]
