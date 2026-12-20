@@ -1,22 +1,27 @@
 [
  {
-  "id": 26,
+  "id": 27,
   "ref": "pauguiu/agi-laboratorio",
   "spec": {
    "modelo": "Qwen/Qwen3-4B",
    "dispositivo": "gpu",
    "tecnicas": {
-    "razonamiento": {
-     "estilo": "directo"
+    "lora_sft": {
+     "pasos": 400,
+     "rango": 16,
+     "lr": 0.0002
+    },
+    "cuantizacion": {
+     "bits": 4
     },
     "poda_capas": {
      "quitar": 3
     }
    },
-   "hipotesis": "exploración aleatoria (la propuesta del agente no fue válida o no hubo API)",
-   "cerebro": "aleatorio",
+   "hipotesis": "La combinación de LORA, cuantización y poda de capas mejora el rendimiento en tareas específicas como GSM8K y ARC-Challenge",
+   "cerebro": "Qwen/Qwen3-1.7B",
    "record_dev": 0.925
   },
-  "lanzado": 1797716174.8319552
+  "lanzado": 1797744614.9201179
  }
 ]
