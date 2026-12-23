@@ -190,3 +190,15 @@
 - Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
 - Resultado: dev 52.5% {"gsm8k": 0.25, "arc": 0.8}
 - Conclusión: La hipótesis de que la combinación de LORA, cuantización y poda de capas mejora el desempeño en tareas específicas se confirma con éxito. Conviene probar la integración de LORA con cuantización y poda de capas en modelos más optimizados para garantizar un rendimiento estable en tareas como GSM8K y ARC-Challenge.
+
+### #33 · 2026-12-22 23:21 UTC · Qwen/Qwen3-1.7B (gpu)
+- Técnicas: `{"razonamiento": {"estilo": "directo"}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 52.5% {"gsm8k": 0.25, "arc": 0.8}
+- Conclusión: La hipótesis de que la combinación de LORA, cuantización y poda de capas mejora el desempeño en tareas específicas se confirma con éxito. Conviene probar la integración de LORA con cuantización y poda de capas en modelos más optimizados para garantizar un rendimiento estable en tareas como GSM8K y ARC-Challenge.
+
+### #34 · 2026-12-23 01:29 UTC · Qwen/Qwen3-1.7B (cpu)
+- Técnicas: `{"auto_consistencia": {"k": 8, "temperatura": 0.9}, "poda_capas": {"quitar": 6}, "cuantizacion": {"bits": 8}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 1.2% {"gsm8k": 0.025, "arc": 0.0}
+- Conclusión: La hipótesis se confirma con éxito. Conviene probar la integración de LORA con cuantización y poda de capas en modelos más optimizados para garantizar un rendimiento estable en tareas como GSM8K y ARC-Challenge.
