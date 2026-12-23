@@ -1,6 +1,6 @@
 # Resultados del laboratorio
 
-Actualizado: 2026-12-23 14:16 UTC · 35 experimentos (10 con error)
+Actualizado: 2026-12-23 23:55 UTC · 37 experimentos (11 con error)
 
 ## Mejores (por dev)
 
@@ -20,7 +20,7 @@ Actualizado: 2026-12-23 14:16 UTC · 35 experimentos (10 con error)
 | 19 | SmolLM2-1.7B-Instruct | gpu | poda_capas{"quitar":1} | **33.8%** | 17.5% | 50.0% | — | 163.3 |
 | 8 | Qwen3-0.6B | cpu | razonamiento{"estilo":"directo"} | **27.5%** | 5.0% | 50.0% | — | 8.4 |
 | 18 | SmolLM2-1.7B-Instruct | cpu | auto_consistencia{"k":3,"temperatura":0.7}, poda_capas{"quitar":3} | **21.2%** | 7.5% | 35.0% | — | 4.4 |
-| 31 | SmolLM2-1.7B-Instruct | cpu | razonamiento{"estilo":"directo"}, auto_consistencia{"k":8,"temperatura":0.7}, poda_capas{"quitar":4}, cuantizacion{"bits":4} | **11.2%** | 0.0% | 22.5% | — | 27.9 |
+| 37 | Qwen3-0.6B | cpu | razonamiento{"estilo":"paso_a_paso"}, poda_capas{"quitar":2} | **12.5%** | 12.5% | 12.5% | — | 12.9 |
 
 ## Referencias sin técnicas
 
@@ -34,7 +34,6 @@ Actualizado: 2026-12-23 14:16 UTC · 35 experimentos (10 con error)
 
 | # | modelo | disp. | técnicas | dev | gsm8k | arc | holdout | tok/s |
 |---|---|---|---|---|---|---|---|---|
-| 20 | Qwen3-1.7B | gpu | auto_consistencia{"k":8,"temperatura":0.5}, cuantizacion{"bits":8} | **80.0%** | 77.5% | 82.5% | 79.0% | 34.6 |
 | 22 | Qwen3-1.7B | gpu | base | **77.5%** | 72.5% | 82.5% | — | 103.1 |
 | 25 | Qwen3-4B | gpu | auto_consistencia{"k":3,"temperatura":0.5} | **92.5%** | 95.0% | 90.0% | 88.5% | 80.6 |
 | 26 | Qwen3-4B | gpu | razonamiento{"estilo":"directo"}, poda_capas{"quitar":3} | **56.2%** | 22.5% | 90.0% | — | 102.5 |
@@ -44,3 +43,4 @@ Actualizado: 2026-12-23 14:16 UTC · 35 experimentos (10 con error)
 | 32 | Qwen3-1.7B | cpu | razonamiento{"estilo":"directo"} | **52.5%** | 25.0% | 80.0% | — | 6.6 |
 | 33 | Qwen3-1.7B | gpu | razonamiento{"estilo":"directo"} | **52.5%** | 25.0% | 80.0% | — | 108.0 |
 | 34 | Qwen3-1.7B | cpu | auto_consistencia{"k":8,"temperatura":0.9}, poda_capas{"quitar":6}, cuantizacion{"bits":8} | **1.2%** | 2.5% | 0.0% | — | 35.8 |
+| 37 | Qwen3-0.6B | cpu | razonamiento{"estilo":"paso_a_paso"}, poda_capas{"quitar":2} | **12.5%** | 12.5% | 12.5% | — | 12.9 |
