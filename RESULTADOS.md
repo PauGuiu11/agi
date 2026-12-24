@@ -1,6 +1,6 @@
 # Resultados del laboratorio
 
-Actualizado: 2026-12-24 06:37 UTC · 37 experimentos (11 con error)
+Actualizado: 2026-12-24 19:14 UTC · 39 experimentos (11 con error)
 
 ## Mejores (por dev)
 
@@ -14,13 +14,13 @@ Actualizado: 2026-12-24 06:37 UTC · 37 experimentos (11 con error)
 | 7 | Qwen3-0.6B | cpu | razonamiento{"estilo":"plan_y_resuelve"} | **57.5%** | 50.0% | 65.0% | — | 14.4 |
 | 26 | Qwen3-4B | gpu | razonamiento{"estilo":"directo"}, poda_capas{"quitar":3} | **56.2%** | 22.5% | 90.0% | — | 102.5 |
 | 1 | Qwen3-0.6B | cpu | base | **53.8%** | 47.5% | 60.0% | 51.0% | 10.8 |
+| 38 | Qwen3-0.6B | gpu | auto_consistencia{"k":5,"temperatura":0.7}, cuantizacion{"bits":8} | **53.8%** | 50.0% | 57.5% | — | 32.7 |
 | 32 | Qwen3-1.7B | cpu | razonamiento{"estilo":"directo"} | **52.5%** | 25.0% | 80.0% | — | 6.6 |
 | 33 | Qwen3-1.7B | gpu | razonamiento{"estilo":"directo"} | **52.5%** | 25.0% | 80.0% | — | 108.0 |
 | 3 | SmolLM2-1.7B-Instruct | cpu | base | **41.2%** | 27.5% | 55.0% | — | 5.1 |
 | 19 | SmolLM2-1.7B-Instruct | gpu | poda_capas{"quitar":1} | **33.8%** | 17.5% | 50.0% | — | 163.3 |
 | 8 | Qwen3-0.6B | cpu | razonamiento{"estilo":"directo"} | **27.5%** | 5.0% | 50.0% | — | 8.4 |
-| 18 | SmolLM2-1.7B-Instruct | cpu | auto_consistencia{"k":3,"temperatura":0.7}, poda_capas{"quitar":3} | **21.2%** | 7.5% | 35.0% | — | 4.4 |
-| 37 | Qwen3-0.6B | cpu | razonamiento{"estilo":"paso_a_paso"}, poda_capas{"quitar":2} | **12.5%** | 12.5% | 12.5% | — | 12.9 |
+| 39 | Qwen3-0.6B | cpu | cuantizacion{"bits":8} | **22.5%** | 7.5% | 37.5% | — | 32.7 |
 
 ## Referencias sin técnicas
 
@@ -34,8 +34,6 @@ Actualizado: 2026-12-24 06:37 UTC · 37 experimentos (11 con error)
 
 | # | modelo | disp. | técnicas | dev | gsm8k | arc | holdout | tok/s |
 |---|---|---|---|---|---|---|---|---|
-| 22 | Qwen3-1.7B | gpu | base | **77.5%** | 72.5% | 82.5% | — | 103.1 |
-| 25 | Qwen3-4B | gpu | auto_consistencia{"k":3,"temperatura":0.5} | **92.5%** | 95.0% | 90.0% | 88.5% | 80.6 |
 | 26 | Qwen3-4B | gpu | razonamiento{"estilo":"directo"}, poda_capas{"quitar":3} | **56.2%** | 22.5% | 90.0% | — | 102.5 |
 | 28 | Qwen3-1.7B | cpu | razonamiento{"estilo":"paso_a_paso"} | **77.5%** | 72.5% | 82.5% | — | 6.0 |
 | 30 | Qwen3-1.7B | cpu | poda_capas{"quitar":3}, cuantizacion{"bits":8} | **1.2%** | 0.0% | 2.5% | — | 43.0 |
@@ -44,3 +42,5 @@ Actualizado: 2026-12-24 06:37 UTC · 37 experimentos (11 con error)
 | 33 | Qwen3-1.7B | gpu | razonamiento{"estilo":"directo"} | **52.5%** | 25.0% | 80.0% | — | 108.0 |
 | 34 | Qwen3-1.7B | cpu | auto_consistencia{"k":8,"temperatura":0.9}, poda_capas{"quitar":6}, cuantizacion{"bits":8} | **1.2%** | 2.5% | 0.0% | — | 35.8 |
 | 37 | Qwen3-0.6B | cpu | razonamiento{"estilo":"paso_a_paso"}, poda_capas{"quitar":2} | **12.5%** | 12.5% | 12.5% | — | 12.9 |
+| 38 | Qwen3-0.6B | gpu | auto_consistencia{"k":5,"temperatura":0.7}, cuantizacion{"bits":8} | **53.8%** | 50.0% | 57.5% | — | 32.7 |
+| 39 | Qwen3-0.6B | cpu | cuantizacion{"bits":8} | **22.5%** | 7.5% | 37.5% | — | 32.7 |
