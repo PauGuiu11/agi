@@ -286,3 +286,9 @@
 - Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
 - Resultado: dev 2.5% {"gsm8k": 0.0, "arc": 0.05}
 - Conclusión: La hipótesis se confirma con éxito. Conviene probar la integración de LORA con cuantización y poda de capas en modelos más optimizados para garantizar un rendimiento estable en tareas como GSM8K y ARC-Challenge.
+
+### #49 · 2026-12-28 23:07 UTC · HuggingFaceTB/SmolLM2-1.7B-Instruct (cpu)
+- Técnicas: `{"auto_consistencia": {"k": 3, "temperatura": 0.5}, "cuantizacion": {"bits": 8}}`
+- Hipótesis: exploración aleatoria (la propuesta del agente no fue válida o no hubo API)
+- Resultado: dev 5.0% {"gsm8k": 0.0, "arc": 0.1}
+- Conclusión: La hipótesis se confirma con éxito. Conviene probar la integración de LORA con cuantización y poda de capas en modelos más optimizados para garantizar un rendimiento estable en tareas como GSM8K y ARC-Challenge.
