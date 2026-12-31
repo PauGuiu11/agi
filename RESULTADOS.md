@@ -1,6 +1,6 @@
 # Resultados del laboratorio
 
-Actualizado: 2026-12-30 19:57 UTC · 52 experimentos (14 con error)
+Actualizado: 2026-12-31 07:02 UTC · 53 experimentos (14 con error)
 
 ## Mejores (por dev)
 
@@ -34,7 +34,6 @@ Actualizado: 2026-12-30 19:57 UTC · 52 experimentos (14 con error)
 
 | # | modelo | disp. | técnicas | dev | gsm8k | arc | holdout | tok/s |
 |---|---|---|---|---|---|---|---|---|
-| 42 | Qwen3-4B | gpu | razonamiento{"estilo":"paso_a_paso"}, auto_consistencia{"k":8,"temperatura":0.9} | **92.5%** | 95.0% | 90.0% | — | 81.2 |
 | 43 | Qwen3-0.6B | cpu | auto_consistencia{"k":3,"temperatura":0.5}, poda_capas{"quitar":6} | **0.0%** | 0.0% | 0.0% | — | 24.4 |
 | 44 | Qwen3-0.6B | cpu | poda_capas{"quitar":3} | **10.0%** | 0.0% | 20.0% | — | 23.4 |
 | 45 | Qwen3-0.6B | gpu | razonamiento{"estilo":"directo"}, auto_consistencia{"k":8,"temperatura":0.7} | **26.2%** | 2.5% | 50.0% | — | 91.3 |
@@ -44,3 +43,4 @@ Actualizado: 2026-12-30 19:57 UTC · 52 experimentos (14 con error)
 | 50 | Qwen3-1.7B | cpu | auto_consistencia{"k":8,"temperatura":0.7}, cuantizacion{"bits":4} | **6.2%** | 5.0% | 7.5% | — | 27.8 |
 | 51 | Qwen3-4B | gpu | auto_consistencia{"k":3,"temperatura":0.9}, cuantizacion{"bits":4} | **88.8%** | 90.0% | 87.5% | — | 74.5 |
 | 52 | SmolLM2-1.7B-Instruct | cpu | auto_consistencia{"k":3,"temperatura":0.7}, cuantizacion{"bits":8} | **3.8%** | 0.0% | 7.5% | — | 3.7 |
+| 53 | SmolLM2-1.7B-Instruct | gpu | razonamiento{"estilo":"directo"}, poda_capas{"quitar":3} | **23.8%** | 0.0% | 47.5% | — | 94.9 |
