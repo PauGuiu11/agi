@@ -1,14 +1,21 @@
 [
  {
-  "id": 55,
+  "id": 56,
   "ref": "pauguiu/agi-laboratorio",
   "spec": {
    "modelo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
    "dispositivo": "gpu",
    "tecnicas": {
+    "auto_consistencia": {
+     "k": 3,
+     "temperatura": 0.9
+    },
+    "poda_capas": {
+     "quitar": 6
+    },
     "lora_sft": {
      "pasos": 100,
-     "rango": 32,
+     "rango": 8,
      "lr": 0.0002
     }
    },
@@ -16,6 +23,6 @@
    "cerebro": "aleatorio",
    "record_dev": 0.925
   },
-  "lanzado": 1798747773.908686
+  "lanzado": 1798788481.2964315
  }
 ]
